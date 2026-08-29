@@ -4,9 +4,9 @@ enum ProximityEngine {
     private static let window: TimeInterval = 4.0
     private static let slopeThreshold = 1.8
 
-    static func rssiToStrength(_ rssi: Int) -> Double {
-        let clamped = Double(rssi.clamped(to: -100 ... -30))
-        return ((clamped + 100) / 70) * 100
+    static func rssiToStrength(_ rssi: Double) -> Double {
+        let clamped = Int(rssi.rounded()).clamped(to: -100 ... -30)
+        return ((Double(clamped) + 100) / 70) * 100
     }
 
     static func latencyToStrength(_ milliseconds: Double) -> Double {
