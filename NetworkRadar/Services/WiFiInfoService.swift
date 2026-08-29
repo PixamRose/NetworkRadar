@@ -24,11 +24,13 @@ final class WiFiInfoService: NSObject, ObservableObject {
 
     func startMonitoring() {
         refreshTimer?.invalidate()
-        refreshTimer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: 3, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.refreshCurrentNetwork()
             }
         }
+        RunLoop.main.add(timer, forMode: .common)
+        refreshTimer = timer
         refreshCurrentNetwork()
     }
 

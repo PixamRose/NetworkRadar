@@ -99,6 +99,10 @@ final class RadarViewModel: ObservableObject {
 
     init() {
         wireServices()
+    }
+
+    func completeOnboarding() {
+        hasCompletedOnboarding = true
         startScanning()
     }
 
@@ -116,12 +120,14 @@ final class RadarViewModel: ObservableObject {
         wifiInfo.requestAccess()
 
         staleTimer?.invalidate()
-        staleTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+        let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.pruneStaleSignals()
                 self?.syncWiFiSignal()
             }
         }
+        RunLoop.main.add(timer, forMode: .common)
+        staleTimer = timer
     }
 
     func stopScanning() {

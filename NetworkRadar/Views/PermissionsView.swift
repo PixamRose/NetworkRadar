@@ -60,7 +60,7 @@ struct PermissionsView: View {
 
                     Button {
                         viewModel.requestPermissions()
-                        viewModel.hasCompletedOnboarding = true
+                        viewModel.completeOnboarding()
                     } label: {
                         Text("Activer le radar")
                             .font(.headline)
@@ -72,7 +72,7 @@ struct PermissionsView: View {
                     }
 
                     Button("Continuer sans tout autoriser") {
-                        viewModel.hasCompletedOnboarding = true
+                        viewModel.completeOnboarding()
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.55))
